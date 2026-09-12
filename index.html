@@ -1,17 +1,2223 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="DisasterGuard AI — AI-Powered Disaster Early Warning & Climate Risk Awareness Assistant" />
-    <title>DisasterGuard AI | Predict Early. Warn Early. Act Early. Save Lives.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet" />
-  </head>
+    <meta
+      name="description"
+      content="DisasterGuard AI — AI-Powered Disaster Early Warning & Climate Risk Awareness Assistant. Prototype for demonstration and education."
+    />
+    <title>
+      DisasterGuard AI | Predict Early. Warn Early. Act Early. Save Lives.
+    </title>
+    <style>
+      :root {
+        --navy-950: #05070f;
+        --navy-900: #0a0e1a;
+        --navy-800: #0f1629;
+        --navy-700: #151d33;
+        --cyan: #22d3ee;
+        --emerald: #34d399;
+        --slate: #94a3b8;
+        --text: #e2e8f0;
+        --low: #22c55e;
+        --mod: #eab308;
+        --high: #f97316;
+        --crit: #ef4444;
+        --radius: 16px;
+        --nav-h: 68px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: var(--navy-950);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection {
+        background: rgba(34, 211, 238, 0.3);
+        color: #fff;
+      }
+      :focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 2px;
+      }
+      button,
+      input,
+      select {
+        font-family: inherit;
+      }
+      a {
+        color: var(--cyan);
+      }
+      .wrap {
+        width: min(1180px, calc(100% - 2rem));
+        margin-inline: auto;
+      }
+      .section {
+        padding: 4.5rem 0;
+      }
+      .kicker {
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin: 0 0 0.6rem;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 4.2vw, 3.1rem);
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      }
+      .muted {
+        color: var(--slate);
+        line-height: 1.6;
+      }
+      .glass {
+        background: rgba(15, 22, 41, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        box-shadow: 0 10px 36px rgba(0, 0, 0, 0.4);
+        border-radius: var(--radius);
+      }
+      .grid-bg {
+        background-image: linear-gradient(
+            rgba(34, 211, 238, 0.035) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.28rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(34, 211, 238, 0.25);
+        color: #a5f3fc;
+        background: rgba(34, 211, 238, 0.08);
+      }
+      .disclaimer {
+        font-size: 0.78rem;
+        color: #cbd5e1;
+        border-left: 3px solid var(--cyan);
+        padding: 0.65rem 0.85rem;
+        margin: 1rem 0 0;
+        background: rgba(15, 22, 41, 0.6);
+        border-radius: 0 10px 10px 0;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.78rem 1.2rem;
+        font-weight: 700;
+        cursor: pointer;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease,
+          background 0.15s ease, opacity 0.15s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn-primary {
+        background: linear-gradient(180deg, #22d3ee, #0891b2);
+        color: #042027;
+        box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+      }
+      .btn-warn {
+        background: linear-gradient(180deg, #fb923c, #ea580c);
+        color: #1a0a00;
+      }
+      .btn-danger {
+        background: transparent;
+        color: #fecaca;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: var(--nav-h);
+        display: flex;
+        align-items: center;
+        background: rgba(5, 7, 15, 0.88);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: min(1280px, calc(100% - 1.5rem));
+        margin: 0 auto;
+      }
+      .nav-links {
+        display: flex;
+        gap: 0.15rem;
+        flex: 1;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.4rem 0.65rem;
+        border-radius: 8px;
+      }
+      .nav-links a:hover {
+        color: #fff;
+        background: rgba(34, 211, 238, 0.1);
+      }
+      .online {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.75rem;
+        color: #86efac;
+        white-space: nowrap;
+      }
+      .online i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 8px #22c55e;
+        display: block;
+      }
+      .menu-btn {
+        display: none;
+        background: transparent;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        color: #fff;
+        border-radius: 8px;
+        padding: 0.4rem 0.6rem;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        color: inherit;
+        min-width: 190px;
+      }
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+      }
+      .logo strong {
+        display: block;
+        font-size: 0.92rem;
+        letter-spacing: 0.08em;
+      }
+      .logo span {
+        font-size: 0.62rem;
+        color: var(--slate);
+        letter-spacing: 0.08em;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 3.2rem 0 2rem;
+        background: radial-gradient(
+            ellipse at 20% 0%,
+            rgba(34, 211, 238, 0.12),
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 80% 20%,
+            rgba(52, 211, 153, 0.08),
+            transparent 45%
+          ),
+          var(--navy-950);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2rem;
+        align-items: center;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: 1.4rem;
+      }
+      .earth {
+        position: relative;
+        width: min(440px, 100%);
+        aspect-ratio: 1;
+        margin: 0 auto;
+      }
+      .earth canvas {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        cursor: grab;
+        display: block;
+        filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.28));
+      }
+      .earth canvas:active {
+        cursor: grabbing;
+      }
+      .orbit,
+      .orbit2 {
+        position: absolute;
+        inset: 4%;
+        border-radius: 50%;
+        pointer-events: none;
+        border: 1px solid rgba(34, 211, 238, 0.28);
+        animation: spin 22s linear infinite;
+      }
+      .orbit2 {
+        inset: -2%;
+        border-style: dashed;
+        border-color: rgba(52, 211, 153, 0.22);
+        animation-duration: 40s;
+        animation-direction: reverse;
+      }
+      .sat {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #fbbf24;
+        box-shadow: 0 0 12px #fbbf24;
+        top: 4%;
+        left: 50%;
+      }
+      .globe-hint {
+        position: absolute;
+        bottom: -1.4rem;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 0.7rem;
+        color: #67e8f9;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      .stat {
+        padding: 1.05rem 1.15rem;
+        min-height: 118px;
+      }
+      .stat .label {
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--slate);
+      }
+      .stat .value {
+        font-size: 1.55rem;
+        font-weight: 800;
+        margin-top: 0.35rem;
+      }
+      .stat .sub {
+        font-size: 0.78rem;
+        color: var(--slate);
+        margin-top: 0.2rem;
+      }
+      .awaiting {
+        color: #64748b;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+      }
+      .row {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+      }
+      .chip {
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        background: rgba(10, 14, 26, 0.6);
+        color: #e2e8f0;
+        border-radius: 999px;
+        padding: 0.4rem 0.8rem;
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .chip.active {
+        border-color: var(--cyan);
+        background: rgba(34, 211, 238, 0.12);
+        color: #a5f3fc;
+      }
+      .preset {
+        padding: 1rem;
+        cursor: pointer;
+        text-align: left;
+        width: 100%;
+        color: inherit;
+      }
+      .preset.active {
+        border-color: rgba(34, 211, 238, 0.45);
+        box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.3);
+      }
+      .preset h3 {
+        font-size: 0.95rem;
+      }
+      .sliders {
+        display: grid;
+        gap: 0.85rem;
+      }
+      .slider-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--cyan);
+      }
+      .val {
+        font-variant-numeric: tabular-nums;
+        color: var(--cyan);
+        font-weight: 700;
+        min-width: 2.2rem;
+        text-align: right;
+      }
+      .result-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 1.4rem;
+        align-items: center;
+      }
+      .gauge {
+        width: 240px;
+        height: 240px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .gauge svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      .gauge-label {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .factor {
+        margin-bottom: 0.85rem;
+      }
+      .bar-bg {
+        height: 8px;
+        background: rgba(148, 163, 184, 0.15);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .bar {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #22d3ee, #34d399);
+      }
+      .warning {
+        padding: 1.2rem 1.3rem;
+        border-width: 1px;
+        border-style: solid;
+      }
+      .warning.LOW {
+        border-color: var(--low);
+      }
+      .warning.MODERATE {
+        border-color: var(--mod);
+      }
+      .warning.HIGH {
+        border-color: var(--high);
+      }
+      .warning.CRITICAL {
+        border-color: var(--crit);
+      }
+      .map-wrap {
+        position: relative;
+        min-height: 420px;
+      }
+      .india {
+        width: 100%;
+        height: auto;
+        max-height: 540px;
+        display: block;
+      }
+      .marker {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        z-index: 2;
+      }
+      .marker .pulse-wrap {
+        position: relative;
+        width: 16px;
+        height: 16px;
+        margin: 0 auto;
+      }
+      .marker .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        position: relative;
+        z-index: 1;
+      }
+      .marker .ring,
+      .marker .ring2 {
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid currentColor;
+        animation: blink-ring 1.8s ease-out infinite;
+        pointer-events: none;
+      }
+      .marker .ring2 {
+        animation-delay: 0.9s;
+      }
+      .marker .name {
+        font-size: 0.68rem;
+        font-weight: 700;
+        margin-top: 0.2rem;
+        white-space: nowrap;
+        text-shadow: 0 1px 6px #05070f;
+      }
+      .pipeline {
+        display: grid;
+        gap: 0.55rem;
+      }
+      .pipe-step {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.7rem 1rem;
+      }
+      .pipe-step .n {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(34, 211, 238, 0.15);
+        color: var(--cyan);
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+      .pipe-step.active {
+        border-color: var(--cyan);
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.15);
+      }
+      .chat-fab {
+        position: fixed;
+        right: 1.1rem;
+        bottom: 1.1rem;
+        z-index: 60;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        background: linear-gradient(180deg, #22d3ee, #0891b2);
+        color: #042027;
+        font-weight: 800;
+        font-size: 0.7rem;
+        box-shadow: 0 10px 30px rgba(34, 211, 238, 0.35);
+      }
+      .chat-panel {
+        position: fixed;
+        right: 1.1rem;
+        bottom: 5.2rem;
+        z-index: 60;
+        width: min(380px, calc(100% - 1.5rem));
+        display: none;
+        flex-direction: column;
+        max-height: min(70vh, 560px);
+        overflow: hidden;
+      }
+      .chat-panel.open {
+        display: flex;
+      }
+      .chat-log {
+        flex: 1;
+        overflow: auto;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        min-height: 240px;
+      }
+      .bubble {
+        padding: 0.7rem 0.8rem;
+        border-radius: 12px;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        white-space: pre-wrap;
+      }
+      .bubble.bot {
+        background: rgba(34, 211, 238, 0.1);
+      }
+      .bubble.user {
+        background: rgba(148, 163, 184, 0.12);
+        align-self: flex-end;
+      }
+      .chat-form {
+        display: flex;
+        gap: 0.4rem;
+        padding: 0.7rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+      }
+      .chat-form input {
+        flex: 1;
+        background: rgba(5, 7, 15, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        color: #fff;
+        border-radius: 10px;
+        padding: 0.6rem 0.7rem;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 7, 15, 0.72);
+        z-index: 80;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .overlay.show {
+        display: flex;
+      }
+      .hl {
+        box-shadow: 0 0 0 2px var(--cyan), 0 0 28px rgba(34, 211, 238, 0.25) !important;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .sdg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .footer {
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+        padding: 2rem 0 3rem;
+        color: var(--slate);
+        font-size: 0.85rem;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.45;
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes blink-ring {
+        0% {
+          transform: scale(0.6);
+          opacity: 0.85;
+        }
+        100% {
+          transform: scale(2.6);
+          opacity: 0;
+        }
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      @keyframes visor {
+        50% {
+          opacity: 0.55;
+        }
+      }
+      .rise {
+        animation: rise 0.45s ease;
+      }
+      body.cinema-lock {
+        overflow: hidden;
+      }
+      body.cinema-lock .chat-fab,
+      body.cinema-lock .chat-panel {
+        display: none !important;
+      }
+      html.cinema-lock {
+        overflow: hidden;
+      }
+      .cinema {
+        position: fixed;
+        inset: 0;
+        z-index: 400;
+        background: #02040a;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        isolation: isolate;
+      }
+      .cinema.off,
+      .cinema[hidden] {
+        display: none !important;
+      }
+      .cinema canvas {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .cine-ui {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 1rem 1.2rem 1.1rem;
+        pointer-events: none;
+      }
+      .cine-ui button {
+        pointer-events: auto;
+      }
+      .cine-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+      .cine-top span {
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        color: #67e8f9;
+      }
+      .cine-caption {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+        align-items: end;
+        background: linear-gradient(180deg, transparent, rgba(2, 4, 10, 0.82));
+        padding-top: 4rem;
+      }
+      .cine-caption h2 {
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        margin: 0.2rem 0 0.35rem;
+      }
+      .robot {
+        width: 92px;
+        height: 120px;
+        animation: bob 3s ease-in-out infinite;
+        filter: drop-shadow(0 8px 18px rgba(34, 211, 238, 0.35));
+      }
+      .robot.hidden-bot {
+        visibility: hidden;
+        animation: none;
+      }
+      .cine-progress {
+        height: 4px;
+        background: rgba(148, 163, 184, 0.2);
+        border-radius: 99px;
+        margin-top: 0.9rem;
+        overflow: hidden;
+      }
+      .cine-progress > div {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #22d3ee, #34d399);
+      }
+      .cine-time {
+        font-size: 0.72rem;
+        color: #94a3b8;
+        margin: 0.35rem 0 0;
+      }
+      .map-wrap {
+        background: radial-gradient(
+            ellipse at 50% 40%,
+            rgba(14, 116, 144, 0.18),
+            transparent 55%
+          ),
+          linear-gradient(180deg, #071018, #05070f);
+      }
+      details summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.4rem 0.3rem;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+      @media (max-width: 900px) {
+        .hero-grid,
+        .result-grid,
+        .cards,
+        .sdg {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: var(--nav-h);
+          left: 0;
+          right: 0;
+          background: #0a0e1a;
+          flex-direction: column;
+          padding: 0.8rem;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .menu-btn {
+          display: block;
+        }
+        .online {
+          display: none;
+        }
+      }
+    </style>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div
+      id="cinema"
+      class="cinema"
+      role="dialog"
+      aria-label="Cinematic introduction"
+    >
+      <canvas id="cineCanvas"></canvas>
+      <div class="cine-ui">
+        <div class="cine-top">
+          <span>DISASTERGUARD AI · CINEMATIC BRIEFING · 1M1B</span>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="skipIntro"
+            style="padding: 0.45rem 0.9rem"
+            onclick="window.endIntro && window.endIntro()"
+          >
+            SKIP INTRO
+          </button>
+        </div>
+        <div class="cine-caption">
+          <svg
+            class="robot hidden-bot"
+            id="cineRobot"
+            viewBox="0 0 80 110"
+            aria-hidden="true"
+          >
+            <ellipse
+              cx="40"
+              cy="104"
+              rx="22"
+              ry="5"
+              fill="rgba(34,211,238,.2)"
+            />
+            <rect x="28" y="70" width="24" height="28" rx="6" fill="#0e7490" />
+            <rect x="16" y="74" width="12" height="8" rx="3" fill="#67e8f9" />
+            <rect x="52" y="74" width="12" height="8" rx="3" fill="#67e8f9" />
+            <rect x="18" y="22" width="44" height="48" rx="14" fill="#164e63" />
+            <rect x="24" y="34" width="32" height="16" rx="8" fill="#083344" />
+            <circle
+              cx="32"
+              cy="42"
+              r="4"
+              fill="#22d3ee"
+              style="animation: visor 1.4s ease-in-out infinite"
+            />
+            <circle
+              cx="48"
+              cy="42"
+              r="4"
+              fill="#22d3ee"
+              style="animation: visor 1.4s ease-in-out infinite 0.2s"
+            />
+            <rect x="30" y="54" width="20" height="6" rx="3" fill="#67e8f9" />
+            <circle cx="40" cy="14" r="7" fill="#22d3ee" />
+            <circle cx="40" cy="14" r="3" fill="#ecfeff" />
+            <path d="M40 7 L40 2" stroke="#67e8f9" stroke-width="2" />
+            <circle cx="40" cy="1.5" r="2" fill="#fbbf24" />
+          </svg>
+          <div>
+            <p class="kicker" id="cineChapter">Chapter 01</p>
+            <h2 id="cineTitle">A fragile blue world</h2>
+            <p class="muted" id="cineLine">
+              Illustrated storyboard — not real emergency footage.
+            </p>
+          </div>
+        </div>
+        <div class="cine-progress"><div id="cineBar"></div></div>
+        <p class="cine-time" id="cineTime">0:00 / 2:00</p>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-inner">
+        <a class="logo" href="#top">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle
+              cx="24"
+              cy="24"
+              r="15"
+              fill="none"
+              stroke="#22d3ee"
+              stroke-width="1.6"
+            />
+            <ellipse
+              cx="24"
+              cy="24"
+              rx="7"
+              ry="15"
+              fill="none"
+              stroke="#34d399"
+              stroke-width="1.2"
+            />
+            <circle cx="24" cy="24" r="3.2" fill="#22d3ee" />
+            <path d="M24 6 L26 12 L24 11 L22 12 Z" fill="#fbbf24" />
+            <circle cx="38" cy="14" r="2" fill="#67e8f9" />
+            <path d="M27 24 L36 16" stroke="#67e8f9" stroke-width="1" />
+          </svg>
+          <div>
+            <strong>DISASTERGUARD AI</strong>
+            <span>Predict Early • Act Early</span>
+          </div>
+        </a>
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+        <div class="nav-links" id="navLinks">
+          <a href="#command">Dashboard</a>
+          <a href="#risk-analysis">Risk Analysis</a>
+          <a href="#risk-map">Risk Map</a>
+          <a href="#ai-assistant">AI Assistant</a>
+          <a href="#prevention">Prevention</a>
+          <a href="#responsible">Responsible AI</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="online" title="Local prototype runtime">
+          <i></i> Prototype Online
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero grid-bg" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="badge">1M1B AI in Sustainability · SDG 11 · SDG 13</p>
+          <h1>AI-Powered Disaster Early Warning</h1>
+          <p style="font-size: 1.15rem; color: #a5f3fc; margin: 0.4rem 0 1rem">
+            Turning climate intelligence into faster warnings and safer
+            communities.
+          </p>
+          <p class="muted">
+            DisasterGuard AI combines environmental signals, historical disaster
+            patterns and intelligent guidance to demonstrate how AI can help
+            communities anticipate risk and act before hazards escalate.
+          </p>
+          <div class="hero-actions">
+            <button
+              class="btn btn-primary"
+              onclick="scrollToId('risk-analysis')"
+            >
+              Analyze Risk
+            </button>
+            <button class="btn btn-warn" onclick="startDemo()">
+              Start Live Simulation
+            </button>
+            <button class="btn btn-ghost" onclick="openChat()">
+              Ask AI Assistant
+            </button>
+            <button class="btn btn-ghost" onclick="replayIntro()">
+              Replay Intro
+            </button>
+          </div>
+          <p class="disclaimer">
+            Prototype / Simulated Risk Analysis — This prototype is for
+            demonstration and educational purposes. It is not an official
+            emergency warning system. Follow instructions from authorized local
+            emergency authorities during real emergencies.
+          </p>
+        </div>
+        <div class="earth">
+          <div class="orbit2"></div>
+          <div class="orbit"><span class="sat"></span></div>
+          <canvas
+            id="globeCanvas"
+            width="480"
+            height="480"
+            aria-label="Interactive Earth globe. Drag to rotate."
+          ></canvas>
+          <p class="globe-hint">
+            Drag to rotate · Earth · Climate Sensing · AI Network
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="command">
+        <div class="wrap">
+          <p class="kicker">Live Command Center</p>
+          <h2>AI Disaster Intelligence Dashboard</h2>
+          <p class="muted">
+            Cards update after you run analysis. Values are simulated from the
+            prototype risk model.
+          </p>
+          <div class="cards" style="margin-top: 1.2rem" id="commandCards"></div>
+          <div class="row" style="margin-top: 1rem">
+            <button class="btn btn-primary" onclick="startDemo()">
+              Start Demo
+            </button>
+            <button class="btn btn-danger" onclick="resetAnalysis()">
+              Reset Analysis
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="risk-analysis"
+        style="background: var(--navy-900)"
+      >
+        <div class="wrap">
+          <p class="kicker">Section 02</p>
+          <h2>AI Environmental Risk Analyzer</h2>
+          <p class="muted">
+            Adjust environmental conditions and observe how the simulated risk
+            changes.
+          </p>
+
+          <div class="glass" style="padding: 1.2rem; margin-top: 1.2rem">
+            <strong>Location</strong>
+            <div class="row" id="locChips" style="margin: 0.6rem 0 1rem"></div>
+            <div id="customLocWrap" class="hidden">
+              <label for="customLoc">Custom location name</label>
+              <input
+                id="customLoc"
+                style="
+                  width: 100%;
+                  margin: 0.4rem 0 1rem;
+                  padding: 0.6rem;
+                  border-radius: 10px;
+                  border: 1px solid rgba(148, 163, 184, 0.2);
+                  background: #05070f;
+                  color: #fff;
+                "
+                placeholder="e.g. Rajasthan"
+              />
+            </div>
+            <strong>Hazard</strong>
+            <div class="row" id="hazChips" style="margin: 0.6rem 0 1rem"></div>
+          </div>
+
+          <p class="kicker" style="margin-top: 1.6rem">Preset Scenarios</p>
+          <div class="cards" id="presets"></div>
+
+          <div class="glass" style="padding: 1.2rem; margin-top: 1.2rem">
+            <strong>Environmental factors (0–100)</strong>
+            <div class="sliders" id="sliders" style="margin-top: 0.9rem"></div>
+          </div>
+
+          <div
+            style="
+              margin-top: 1.3rem;
+              display: flex;
+              gap: 0.7rem;
+              flex-wrap: wrap;
+            "
+          >
+            <button class="btn btn-primary" id="runBtn" onclick="runAnalysis()">
+              Run AI Risk Analysis
+            </button>
+            <button class="btn btn-ghost" onclick="resetAnalysis()">
+              Reset Analysis
+            </button>
+          </div>
+
+          <div
+            id="analysisProgress"
+            class="glass hidden"
+            style="padding: 1.2rem; margin-top: 1.2rem"
+          ></div>
+          <div id="risk-result"></div>
+        </div>
+      </section>
+
+      <section class="section" id="risk-map">
+        <div class="wrap">
+          <p class="kicker">Section 03</p>
+          <h2>Interactive Risk Map</h2>
+          <p class="muted">
+            Interactive India monitoring board — no map API required. Risk zones
+            blink in real time. Click a marker for simulated regional detail.
+          </p>
+          <div
+            class="glass map-wrap"
+            style="margin-top: 1rem; padding: 1rem"
+            id="mapBox"
+          >
+            <svg
+              class="india"
+              viewBox="0 0 420 500"
+              role="img"
+              aria-label="Interactive map of India with blinking risk locations"
+            >
+              <defs>
+                <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b4a5c" />
+                  <stop offset="55%" stop-color="#0a3d32" />
+                  <stop offset="100%" stop-color="#082a22" />
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="2" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <rect x="0" y="0" width="420" height="500" fill="#061018" />
+              <path
+                fill="none"
+                stroke="rgba(34,211,238,.08)"
+                stroke-width="1"
+                d="M20 40 H400 M20 90 H400 M20 140 H400 M20 190 H400 M20 240 H400 M20 290 H400 M20 340 H400 M20 390 H400 M20 440 H400 M40 20 V480 M90 20 V480 M140 20 V480 M190 20 V480 M240 20 V480 M290 20 V480 M340 20 V480 M390 20 V480"
+              />
+              <path
+                filter="url(#glow)"
+                fill="url(#land)"
+                stroke="#22d3ee"
+                stroke-width="1.6"
+                d="M228 28 C242 22 258 30 268 48 L278 70 L286 88 L272 102 C280 118 298 128 312 142 L328 168 L338 198 L348 228 L342 258 L328 282 L338 318 L328 352 L312 388 L292 422 L268 452 L246 474 L224 488 L204 472 L188 442 L172 412 L148 398 L118 382 L92 358 L72 328 L58 298 L48 268 L52 238 L44 214 L58 188 L52 162 L68 138 L92 118 L118 98 L148 78 L178 52 L204 36 Z"
+              />
+              <path
+                fill="#0a3d32"
+                stroke="#67e8f9"
+                stroke-width=".9"
+                d="M72 250 C58 268 52 292 62 310 C78 304 92 286 96 268 Z"
+              />
+              <path
+                fill="#0a3d32"
+                stroke="#67e8f9"
+                stroke-width=".8"
+                d="M318 148 L348 138 L358 158 L338 178 Z"
+              />
+              <ellipse
+                cx="248"
+                cy="492"
+                rx="10"
+                ry="6"
+                fill="#0a3d32"
+                stroke="#22d3ee"
+              />
+              <text
+                x="210"
+                y="28"
+                fill="#67e8f9"
+                font-size="11"
+                letter-spacing="1.5"
+              >
+                INDIA · LIVE MONITORING
+              </text>
+            </svg>
+            <div id="markers"></div>
+          </div>
+          <div
+            id="mapDetail"
+            class="glass hidden"
+            style="padding: 1.1rem; margin-top: 1rem"
+          ></div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="pipeline"
+        style="background: var(--navy-900)"
+      >
+        <div class="wrap">
+          <p class="kicker">Multi-modal Data Pipeline</p>
+          <h2>From Environmental Data to Resilient Communities</h2>
+          <p class="muted">
+            Animated illustration of the prototype flow. Not a live satellite
+            feed.
+          </p>
+          <div
+            class="pipeline"
+            id="pipelineSteps"
+            style="margin-top: 1.1rem"
+          ></div>
+          <div class="cards" style="margin-top: 1.4rem">
+            <article class="glass stat">
+              <h3>Satellite Monitoring</h3>
+              <p class="muted">Track vegetation and environmental changes.</p>
+            </article>
+            <article class="glass stat">
+              <h3>Predictive Risk Mapping</h3>
+              <p class="muted">
+                Identify emerging hotspots before risk escalates.
+              </p>
+            </article>
+            <article class="glass stat">
+              <h3>Smart Water Management</h3>
+              <p class="muted">
+                Use environmental patterns to support flood and drought
+                planning.
+              </p>
+            </article>
+            <article class="glass stat">
+              <h3>Climate-Resilient Planning</h3>
+              <p class="muted">
+                Identify vulnerable infrastructure and communities.
+              </p>
+            </article>
+            <article class="glass stat">
+              <h3>Historical Pattern Analysis</h3>
+              <p class="muted">Learn from previous disaster patterns.</p>
+            </article>
+            <article class="glass stat">
+              <h3>Community Awareness</h3>
+              <p class="muted">
+                Translate climate intelligence into understandable guidance.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ai-assistant">
+        <div class="wrap">
+          <p class="kicker">Section 04 · RAG-style prototype</p>
+          <h2>DisasterGuard AI Assistant</h2>
+          <p class="muted">
+            Local knowledge retrieval combined with the current simulation
+            state. Not a production RAG pipeline and not an official forecast.
+          </p>
+          <div class="row" style="margin-top: 1rem" id="suggestQs"></div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="prevention"
+        style="background: var(--navy-900)"
+      >
+        <div class="wrap">
+          <p class="kicker">Section 05 · Key differentiator</p>
+          <h2>What-If: Reduce Future Risk</h2>
+          <p class="muted">
+            AI should not only help us react to disasters. It can also help us
+            evaluate strategies that may reduce future vulnerability.
+          </p>
+          <p class="disclaimer">
+            Illustrative simulation based on the prototype's risk model.
+          </p>
+          <div id="preventionBody" style="margin-top: 1rem"></div>
+        </div>
+      </section>
+
+      <section class="section" id="responsible">
+        <div class="wrap">
+          <p class="kicker">Section 07</p>
+          <h2>Responsible AI</h2>
+          <div class="cards" style="margin-top: 1rem">
+            <article class="glass stat">
+              <h3>Transparency</h3>
+              <p class="muted">
+                Show risk score, contributing factors, confidence and
+                limitations.
+              </p>
+            </article>
+            <article class="glass stat">
+              <h3>Fairness</h3>
+              <p class="muted">
+                Evaluate performance across communities, including remote and
+                low-connectivity regions.
+              </p>
+            </article>
+            <article class="glass stat">
+              <h3>Privacy</h3>
+              <p class="muted">
+                Minimize unnecessary collection of personal and location data.
+              </p>
+            </article>
+            <article class="glass stat">
+              <h3>Bias Mitigation</h3>
+              <p class="muted">
+                Prediction quality depends on the diversity and quality of
+                training data.
+              </p>
+            </article>
+            <article class="glass stat">
+              <h3>Human Oversight</h3>
+              <p class="muted">
+                AI supports decision-making; authorized humans remain
+                responsible for high-stakes emergency decisions.
+              </p>
+            </article>
+            <article class="glass stat">
+              <h3>Sustainability</h3>
+              <p class="muted">
+                Design efficient AI systems and avoid unnecessary computation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sdg" style="background: var(--navy-900)">
+        <div class="wrap">
+          <p class="kicker">Section 08</p>
+          <h2>SDG Alignment</h2>
+          <div class="sdg" style="margin-top: 1rem">
+            <article class="glass" style="padding: 1.3rem">
+              <div class="badge">SDG 13</div>
+              <h3 style="margin-top: 0.7rem">Climate Action</h3>
+              <p class="muted">
+                Use climate intelligence and early warnings to improve
+                preparedness and resilience.
+              </p>
+            </article>
+            <article class="glass" style="padding: 1.3rem">
+              <div class="badge">SDG 11</div>
+              <h3 style="margin-top: 0.7rem">
+                Sustainable Cities and Communities
+              </h3>
+              <p class="muted">
+                Strengthen community resilience through timely information, risk
+                awareness and better planning.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="wrap">
+          <p class="kicker">About</p>
+          <h2>From Climate Vulnerability to Lasting Resilience</h2>
+          <p class="muted">
+            Our vision is to help communities anticipate climate shocks, adapt
+            faster and emerge stronger by combining AI, early warnings,
+            environmental intelligence and human judgment.
+          </p>
+          <div class="row" style="margin-top: 1rem">
+            <span class="badge">AI</span><span class="badge">Early Warning</span
+            ><span class="badge">Climate Awareness</span>
+            <span class="badge">Preparedness</span
+            ><span class="badge">Prevention</span
+            ><span class="badge">Community Resilience</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <strong style="color: #fff">DISASTERGUARD AI</strong>
+        <p>Predict Early • Warn Early • Act Early • Save Lives</p>
+        <p>
+          SDG 11 · SDG 13 · Prototype for educational / demonstration purposes.
+        </p>
+        <p>
+          AI supports human decision-making; it does not replace official
+          emergency authorities.
+        </p>
+      </div>
+    </footer>
+
+    <button
+      class="chat-fab"
+      onclick="openChat()"
+      aria-label="Open AI assistant"
+    >
+      AI
+    </button>
+    <aside
+      class="chat-panel glass"
+      id="chatPanel"
+      aria-label="DisasterGuard AI Assistant"
+    >
+      <div
+        style="
+          padding: 0.85rem 1rem;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <strong>DisasterGuard AI Assistant</strong>
+        <button
+          class="btn btn-ghost"
+          style="padding: 0.3rem 0.6rem"
+          onclick="closeChat()"
+          aria-label="Close chat"
+        >
+          ×
+        </button>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <form class="chat-form" onsubmit="sendChat(event)">
+        <input
+          id="chatInput"
+          maxlength="400"
+          placeholder="Ask about this simulation…"
+          aria-label="Chat message"
+        />
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </aside>
+
+    <div
+      class="overlay"
+      id="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ovTitle"
+    >
+      <div class="glass" style="padding: 1.4rem; width: min(520px, 100%)">
+        <p class="kicker" id="ovTitle">AI Analysis</p>
+        <h3 id="ovStep">Collecting environmental signals</h3>
+        <p class="muted" id="ovSub">
+          Prototype processing — UI remains responsive.
+        </p>
+        <div class="bar-bg" style="margin-top: 1rem">
+          <div class="bar" id="ovBar" style="width: 8%"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const HAZARDS = ['Flood','Landslide','Heatwave','Drought','Storm','Wildfire'];
+        const LOCATIONS = ['Prayagraj','Lucknow','Varanasi','Dehradun','Delhi','Mumbai','Custom'];
+        const DEFAULT_FACTORS = { rainfall:40, waterLevel:35, soilSaturation:40, vegetation:55, temperatureStress:40, historicalRisk:35, populationVulnerability:45, terrainRisk:40 };
+        const DEFAULT_INTERVENTIONS = { vegetation:40, drainage:35, preparedness:45, waterManagement:40, infrastructure:35, awareness:40 };
+        const FACTOR_META = {
+          rainfall: { label:'Rainfall', description:'Recent and forecast precipitation intensity' },
+          waterLevel: { label:'River / Water Level', description:'Relative river and surface water elevation' },
+          soilSaturation: { label:'Soil Saturation', description:'Soil moisture and runoff potential' },
+          vegetation: { label:'Vegetation / Forest Cover', description:'Higher values mean healthier vegetation cover' },
+          temperatureStress: { label:'Temperature Stress', description:'Heat anomaly relative to seasonal norms' },
+          historicalRisk: { label:'Historical Disaster Frequency', description:'Past event frequency for this hazard type' },
+          populationVulnerability: { label:'Population Vulnerability', description:'Exposure of people and critical services' },
+          terrainRisk: { label:'Terrain Risk', description:'Slope, drainage and landform susceptibility' }
+        };
+        const ANALYSIS_STEPS = [
+          'Collecting environmental signals','Processing rainfall conditions','Evaluating water / soil conditions',
+          'Assessing vegetation changes','Comparing historical patterns','Evaluating community vulnerability',
+          'Running risk model','Generating explanation','Preparing early-warning guidance'
+        ];
+        const DEMO_STEPS = [
+          'Collecting environmental signals','Processing rainfall','Processing water level','Processing soil saturation',
+          'Checking vegetation','Checking historical risk','Running AI risk engine','Calculating risk',
+          'Generating warning','Generating actions'
+        ];
+        const PIPE = ['Weather Data','Satellite / Vegetation','Topography','Historical Disasters','Community Vulnerability','AI Risk Engine','Risk Score','Early Warning','Actionable Guidance'];
+        const HAZARD_WEIGHTS = {
+          Flood:{rainfall:.25,waterLevel:.25,soilSaturation:.15,vegetation:.08,temperatureStress:.04,historicalRisk:.1,populationVulnerability:.08,terrainRisk:.05},
+          Landslide:{rainfall:.2,waterLevel:.05,soilSaturation:.25,vegetation:.12,temperatureStress:.03,historicalRisk:.1,populationVulnerability:.05,terrainRisk:.2},
+          Heatwave:{rainfall:.05,waterLevel:.03,soilSaturation:.04,vegetation:.12,temperatureStress:.4,historicalRisk:.12,populationVulnerability:.2,terrainRisk:.04},
+          Drought:{rainfall:.28,waterLevel:.18,soilSaturation:.12,vegetation:.1,temperatureStress:.18,historicalRisk:.08,populationVulnerability:.04,terrainRisk:.02},
+          Storm:{rainfall:.28,waterLevel:.15,soilSaturation:.08,vegetation:.05,temperatureStress:.08,historicalRisk:.12,populationVulnerability:.14,terrainRisk:.1},
+          Wildfire:{rainfall:.12,waterLevel:.04,soilSaturation:.08,vegetation:.18,temperatureStress:.28,historicalRisk:.16,populationVulnerability:.06,terrainRisk:.08}
+        };
+        const scenarios = [
+          { id:'prayagraj-flood', name:'Prayagraj Flood Risk', location:'Prayagraj', hazard:'Flood', description:'Monsoon pressure on the Ganga–Yamuna confluence with elevated rainfall and river levels.', environmentalFactors:{rainfall:85,waterLevel:82,soilSaturation:78,vegetation:42,temperatureStress:45,historicalRisk:75,populationVulnerability:65,terrainRisk:60} },
+          { id:'dehradun-landslide', name:'Dehradun Landslide Risk', location:'Dehradun', hazard:'Landslide', description:'Steep Himalayan foothill terrain with saturated soils after prolonged rainfall.', environmentalFactors:{rainfall:80,waterLevel:55,soilSaturation:88,vegetation:35,temperatureStress:30,historicalRisk:70,populationVulnerability:55,terrainRisk:90} },
+          { id:'delhi-heatwave', name:'Delhi Heatwave', location:'Delhi', hazard:'Heatwave', description:'Urban heat island conditions with extreme temperature stress and vulnerable populations.', environmentalFactors:{rainfall:10,waterLevel:25,soilSaturation:20,vegetation:28,temperatureStress:92,historicalRisk:68,populationVulnerability:78,terrainRisk:25} },
+          { id:'rajasthan-drought', name:'Rajasthan Drought', location:'Custom', customLocation:'Rajasthan', hazard:'Drought', description:'Prolonged rainfall deficit with high temperature stress and water scarcity pressure.', environmentalFactors:{rainfall:12,waterLevel:18,soilSaturation:15,vegetation:22,temperatureStress:85,historicalRisk:72,populationVulnerability:60,terrainRisk:40} },
+          { id:'forest-fire', name:'Forest Fire Risk', location:'Dehradun', hazard:'Wildfire', description:'Dry vegetation, elevated temperature stress and historical fire activity in forested slopes.', environmentalFactors:{rainfall:15,waterLevel:20,soilSaturation:18,vegetation:70,temperatureStress:88,historicalRisk:74,populationVulnerability:40,terrainRisk:65} }
+        ];
+        const mapRegions = [
+          { id:'prayagraj', name:'Prayagraj', x:58, y:42, hazard:'Flood', factors:['Rainfall','Water Level','Soil Saturation'], presetId:'prayagraj-flood' },
+          { id:'lucknow', name:'Lucknow', x:57, y:35, hazard:'Flood', factors:['Rainfall','Water Level','Population Vulnerability'], presetId:'prayagraj-flood', scoreOverride:62 },
+          { id:'varanasi', name:'Varanasi', x:62, y:45, hazard:'Flood', factors:['Rainfall','Historical Risk','Water Level'], presetId:'prayagraj-flood', scoreOverride:71 },
+          { id:'dehradun', name:'Dehradun', x:54, y:20, hazard:'Landslide', factors:['Soil Saturation','Terrain Risk','Rainfall'], presetId:'dehradun-landslide' },
+          { id:'delhi', name:'Delhi', x:50, y:27, hazard:'Heatwave', factors:['Temperature Stress','Vegetation','Population Vulnerability'], presetId:'delhi-heatwave' },
+          { id:'mumbai', name:'Mumbai', x:36, y:54, hazard:'Storm', factors:['Rainfall','Water Level','Population Vulnerability'], scoreOverride:58 },
+          { id:'rajasthan', name:'Rajasthan', x:40, y:36, hazard:'Drought', factors:['Rainfall Deficit','Temperature Stress','Water Level'], presetId:'rajasthan-drought' }
+        ];
+        const knowledgeBase = [
+          {id:'flood-basics',topics:['flood','flooding','inundation','river','rainfall'],title:'Flood Risk Fundamentals',content:'Flood risk rises when intense rainfall, elevated river levels and saturated soils combine. Reduced vegetation and blocked drainage increase runoff. Early monitoring of rainfall and water levels supports timely preparedness.'},
+          {id:'landslide-basics',topics:['landslide','slope','soil','hill','terrain'],title:'Landslide Risk Fundamentals',content:'Landslides are often driven by prolonged rainfall, high soil saturation, steep terrain and weakened vegetation. Avoiding unstable slopes and improving drainage and cover can reduce exposure.'},
+          {id:'heatwave-basics',topics:['heatwave','heat','temperature','hot'],title:'Heatwave Risk Fundamentals',content:'Heatwave risk grows with extreme temperature stress, limited shade/vegetation and vulnerable populations. Practical actions include hydration, reducing midday exposure and checking on at-risk people.'},
+          {id:'drought-basics',topics:['drought','water scarcity','dry','groundwater'],title:'Drought Risk Fundamentals',content:'Drought intensifies with rainfall deficits, high temperature stress and declining water availability. Conservation, recharge and long-term water planning help communities adapt.'},
+          {id:'storm-basics',topics:['storm','cyclone','wind','severe weather'],title:'Storm Risk Fundamentals',content:'Storm hazards combine heavy rainfall, wind and water-level surge. Secure surroundings, avoid exposed routes and follow official storm guidance.'},
+          {id:'wildfire-basics',topics:['wildfire','forest fire','fire','ignition'],title:'Wildfire Risk Fundamentals',content:'Wildfire potential rises with dry vegetation, high temperature stress and ignition sources. Vegetation management and early evacuation readiness reduce impact.'},
+          {id:'deforestation',topics:['deforestation','vegetation','forest','trees','reforestation'],title:'Deforestation and Disaster Risk',content:'Deforestation can increase flood and landslide vulnerability by reducing water retention and slope stability. Reforestation and vegetation recovery are common long-term prevention levers.'},
+          {id:'climate-change',topics:['climate','climate change','warming','extreme weather'],title:'Climate Change and Extreme Events',content:'Climate change can alter the frequency and intensity of extreme weather. Climate intelligence helps communities anticipate shifting risk patterns and plan resilience investments.'},
+          {id:'early-warning',topics:['early warning','warning','alert','forecast'],title:'Early Warning Systems',content:'Early warning systems convert environmental signals into timely guidance so communities can act before hazards escalate. Official alerts from authorized agencies remain the authoritative source in real emergencies.'},
+          {id:'preparedness',topics:['preparedness','prepare','what should','actions','do now'],title:'Disaster Preparedness',content:'Preparedness includes monitoring alerts, charging devices, protecting documents, identifying safer locations and knowing official evacuation routes. Practice improves response speed.'},
+          {id:'prevention',topics:['prevention','reduce risk','future risk','resilience','mitigation'],title:'Long-term Disaster Prevention',content:'Prevention strategies include reforestation, drainage improvement, water management, resilient infrastructure and community awareness. AI can help evaluate which interventions may reduce future vulnerability.'},
+          {id:'sdg-11',topics:['sdg 11','sustainable cities','communities','urban resilience'],title:'SDG 11 — Sustainable Cities and Communities',content:'SDG 11 focuses on inclusive, safe, resilient and sustainable cities. Timely risk information and better planning strengthen community resilience.'},
+          {id:'sdg-13',topics:['sdg 13','climate action'],title:'SDG 13 — Climate Action',content:'SDG 13 calls for urgent climate action. Climate intelligence and early warnings support preparedness and resilience against climate-related hazards.'},
+          {id:'authorities',topics:['authorities','government','official','emergency','real emergency'],title:'Official Emergency Guidance',content:'During a real emergency, always follow authorized local emergency authorities and official alert systems. This prototype is educational and is not an official warning service.'},
+          {id:'explainability',topics:['why','factors','score','explain','contributing'],title:'Explainable Risk Scoring',content:'In this prototype, risk scores are generated from weighted environmental factors. Higher contributions come from hazard-relevant drivers such as rainfall for floods or temperature stress for heatwaves.'}
+        ];
+
+        const FACTOR_LABELS = {
+          rainfall:'Rainfall', waterLevel:'River / Water Level', soilSaturation:'Soil Saturation', vegetation:'Vegetation Condition',
+          temperatureStress:'Temperature Stress', historicalRisk:'Historical Disaster Frequency', populationVulnerability:'Population Vulnerability', terrainRisk:'Terrain Risk'
+        };
+
+        function clamp(n, min, max) { min = min == null ? 0 : min; max = max == null ? 100 : max; n = Number(n); if (isNaN(n)) return min; return Math.max(min, Math.min(max, n)); }
+        function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+        function scrollToId(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); }
+        function riskColor(level) { return { LOW:'#22c55e', MODERATE:'#eab308', HIGH:'#f97316', CRITICAL:'#ef4444' }[level] || '#94a3b8'; }
+
+        function normalizeWeights(weights) {
+          var total = 0, k; for (k in weights) total += weights[k];
+          var n = {}; if (total <= 0) return weights;
+          for (k in weights) n[k] = weights[k] / total; return n;
+        }
+        function getEffectiveScores(factors, hazard) {
+          var rainfall = clamp(factors.rainfall), waterLevel = clamp(factors.waterLevel), soilSaturation = clamp(factors.soilSaturation);
+          var vegetation = clamp(factors.vegetation), temperatureStress = clamp(factors.temperatureStress);
+          var historicalRisk = clamp(factors.historicalRisk), populationVulnerability = clamp(factors.populationVulnerability), terrainRisk = clamp(factors.terrainRisk);
+          var vegetationLoss = 100 - vegetation;
+          var rainfallScore = rainfall, waterScore = waterLevel, soilScore = soilSaturation, vegetationScore = vegetationLoss, tempScore = temperatureStress;
+          if (hazard === 'Drought') { rainfallScore = 100 - rainfall; waterScore = 100 - waterLevel; soilScore = 100 - soilSaturation; }
+          else if (hazard === 'Heatwave') { rainfallScore = 100 - rainfall; }
+          else if (hazard === 'Wildfire') {
+            var dryness = (100 - rainfall) * .4 + (100 - soilSaturation) * .3 + temperatureStress * .3;
+            vegetationScore = vegetation * .55 + dryness * .45; rainfallScore = 100 - rainfall; soilScore = 100 - soilSaturation;
+          }
+          return { rainfall:clamp(rainfallScore), waterLevel:clamp(waterScore), soilSaturation:clamp(soilScore), vegetation:clamp(vegetationScore), temperatureStress:clamp(tempScore), historicalRisk:historicalRisk, populationVulnerability:populationVulnerability, terrainRisk:terrainRisk, raw:{rainfall:rainfall,waterLevel:waterLevel,soilSaturation:soilSaturation,vegetation:vegetation,temperatureStress:temperatureStress,historicalRisk:historicalRisk,populationVulnerability:populationVulnerability,terrainRisk:terrainRisk} };
+        }
+        function buildExplanation(key, hazard, scores) {
+          var value = scores[key];
+          var t = {
+            rainfall: { Flood: value>=70?'Heavy rainfall is elevating flood potential.':'Rainfall is contributing to surface-water accumulation.', Landslide:'Intense rainfall is increasing slope instability.', Storm:'Heavy precipitation is amplifying storm-related flood risk.', Drought:'Rainfall deficit is intensifying drought stress.', Heatwave:'Low rainfall is compounding heat and dryness.', Wildfire:'Dry rainfall conditions are raising fire-weather risk.' },
+            waterLevel: { Flood: value>=70?'Rising water levels are a primary flood driver.':'Elevated water levels increase inundation potential.', Storm:'High water levels increase coastal/riverine storm impact.', Drought:'Low water availability is worsening drought exposure.', default:'Water level conditions are influencing hazard severity.' },
+            soilSaturation: { Flood:'Saturated soils reduce infiltration and increase runoff.', Landslide:'High soil saturation weakens slope cohesion.', Drought:'Dry soils signal limited moisture retention.', Wildfire:'Dry soils support fire-prone conditions.', default:'Soil moisture conditions are affecting risk.' },
+            vegetation: { Flood:'Reduced vegetation cover limits natural water retention.', Landslide:'Limited vegetation reduces slope stabilization.', Heatwave:'Sparse vegetation intensifies urban/rural heat stress.', Drought:'Weak vegetation cover indicates ecological water stress.', Wildfire:'Vegetation fuel load and dryness elevate fire potential.', default:'Vegetation conditions are shaping environmental vulnerability.' },
+            temperatureStress: { Heatwave:'Extreme temperature stress is the dominant heatwave driver.', Drought:'High temperature stress accelerates evaporative water loss.', Wildfire:'High temperature stress is elevating ignition and spread potential.', Storm:'Thermal anomalies may intensify storm energy.', default:'Temperature stress is amplifying hazard conditions.' },
+            historicalRisk: { default:'Historical event frequency indicates recurring regional vulnerability.' },
+            populationVulnerability: { default:'Exposed populations increase potential impact severity.' },
+            terrainRisk: { Landslide:'Steep or unstable terrain strongly elevates landslide likelihood.', Flood:'Terrain and drainage patterns influence flood pathways.', default:'Terrain characteristics contribute to hazard susceptibility.' }
+          };
+          var by = t[key] || {}; return by[hazard] || by.default || (FACTOR_LABELS[key] + ' is contributing to the simulated risk.');
+        }
+        function classifyRisk(score) {
+          var s = clamp(score);
+          if (s <= 30) return { label:'LOW', color:'#22c55e', score:s };
+          if (s <= 60) return { label:'MODERATE', color:'#eab308', score:s };
+          if (s <= 80) return { label:'HIGH', color:'#f97316', score:s };
+          return { label:'CRITICAL', color:'#ef4444', score:s };
+        }
+        function getRiskWindow(level) {
+          if (level === 'CRITICAL') return 'Next 6–12 Hours';
+          if (level === 'HIGH') return 'Next 24–48 Hours';
+          if (level === 'MODERATE') return 'Next 48–72 Hours';
+          return 'Ongoing Monitoring';
+        }
+        function getWarningContent(level, hazard) {
+          var map = {
+            LOW: { title:'LOW RISK', message:'Continue monitoring environmental conditions.' },
+            MODERATE: { title:'MODERATE RISK', message:'Increase preparedness and monitor official updates.' },
+            HIGH: { title:'HIGH RISK', message:'Prepare for possible emergency action and monitor official instructions.' },
+            CRITICAL: { title:'CRITICAL RISK', message:'Immediate precautionary action may be required. Follow instructions from authorized emergency authorities.' }
+          };
+          return Object.assign({ hazard:hazard, disclaimer:'Prototype warning — not an official emergency alert.' }, map[level]);
+        }
+        function getActions(hazard, level) {
+          var common = ['Monitor official alerts from authorized emergency authorities','Keep communication devices charged','Share verified information with household members'];
+          var byHazard = {
+            Flood:['Protect important documents in waterproof storage','Avoid unnecessary travel through potentially flooded areas','Identify safer elevated locations near you','Follow evacuation instructions if issued'],
+            Landslide:['Monitor rainfall and slope conditions closely','Avoid unstable slopes and cut-bank areas','Improve drainage and maintain vegetation cover where safe','Follow official landslide warnings immediately'],
+            Heatwave:['Reduce unnecessary outdoor exposure during peak heat','Maintain access to drinking water','Check on vulnerable neighbours and family members','Increase shade and urban vegetation where possible'],
+            Drought:['Conserve water for essential uses','Support groundwater recharge and storage practices','Monitor local water availability updates','Strengthen long-term water management planning'],
+            Storm:['Secure loose outdoor objects','Avoid coastal and flood-prone routes if advised','Prepare backup lighting and essential supplies','Follow storm shelter guidance from authorities'],
+            Wildfire:['Monitor fire-weather conditions','Avoid activities that may cause ignition','Maintain vegetation-management zones around structures','Follow evacuation instructions when issued']
+          };
+          var urgency = level==='CRITICAL' ? ['Prioritize immediate safety actions and official instructions'] : level==='HIGH' ? ['Prepare go-bags and review household emergency plans'] : [];
+          return urgency.concat(common, byHazard[hazard] || byHazard.Flood).slice(0,7);
+        }
+        function generateTrend(score) {
+          var base = clamp(score);
+          return [
+            { time:'Now', risk:Math.round(base*.72) }, { time:'6h', risk:Math.round(base*.84) },
+            { time:'12h', risk:Math.round(base*.93) }, { time:'24h', risk:Math.round(base) },
+            { time:'48h', risk:Math.round(clamp(base * (base>=70 ? 1.05 : .95))) }
+          ].map(function (p) { return { time:p.time, risk:clamp(p.risk) }; });
+        }
+        function analyzeRisk(opts) {
+          var hazard = HAZARD_WEIGHTS[opts.hazard] ? opts.hazard : 'Flood';
+          var weights = normalizeWeights(HAZARD_WEIGHTS[hazard]);
+          var scores = getEffectiveScores(opts.factors || {}, hazard);
+          var breakdown = Object.keys(weights).map(function (key) {
+            var weight = weights[key], value = scores[key], contribution = value * weight;
+            return { key:key, label:FACTOR_LABELS[key]||key, inputValue:scores.raw[key], effectiveValue:Math.round(value*10)/10, weight:weight, weightPercent:Math.round(weight*1000)/10, contribution:Math.round(contribution*10)/10, explanation:buildExplanation(key, hazard, scores) };
+          }).sort(function (a,b) { return b.contribution - a.contribution; });
+          var rawScore = breakdown.reduce(function (s,i) { return s + i.contribution; }, 0);
+          var score = Math.round(clamp(rawScore));
+          var classification = classifyRisk(score);
+          var topFactors = breakdown.slice(0,5).map(function (item) { return Object.assign({}, item, { signedContribution:'+' + Math.round(item.contribution) }); });
+          var f = opts.factors || {};
+          var confidence = clamp(Math.round(62 + (classification.score>40?12:6) + (f.historicalRisk||0)*.12 - Math.abs(50-(f.rainfall||50))*.05));
+          var environmentalStress = Math.round(clamp((scores.rainfall+scores.waterLevel+scores.soilSaturation+scores.temperatureStress)/4));
+          var preparedness = Math.round(clamp(100 - (scores.populationVulnerability*.55 + (100-(f.vegetation||50))*.2)));
+          return {
+            hazard:hazard, location:opts.location||'Custom', score:score, level:classification.label, color:classification.color, confidence:confidence,
+            riskWindow:getRiskWindow(classification.label), environmentalStress:environmentalStress, preparedness:preparedness, activeHazard:hazard,
+            topFactors:topFactors, breakdown:breakdown, trend:generateTrend(score), warning:getWarningContent(classification.label, hazard),
+            actions:getActions(hazard, classification.label),
+            disclaimer:'This prototype is for demonstration and educational purposes. It is not an official emergency warning system. Follow instructions from authorized local emergency authorities during real emergencies.',
+            prototypeLabel:'Prototype / Simulated Risk Analysis', modelLabel:'Illustrative prototype scoring model'
+          };
+        }
+        function simulatePrevention(currentScore, interventions) {
+          var v = interventions || {};
+          var reduction = (v.vegetation||0)*.22 + (v.drainage||0)*.2 + (v.preparedness||0)*.16 + (v.waterManagement||0)*.16 + (v.infrastructure||0)*.14 + (v.awareness||0)*.12;
+          var after = Math.round(clamp(currentScore * (1 - Math.min(.62, reduction/160))));
+          var potentialReduction = currentScore>0 ? Math.round(((currentScore-after)/currentScore)*100) : 0;
+          var insights = [];
+          if ((v.vegetation||0)>=50) insights.push('Improved vegetation coverage may reduce environmental vulnerability by improving water retention and slope stability.');
+          if ((v.drainage||0)>=50) insights.push('Improved drainage can reduce surface-water accumulation during heavy rainfall.');
+          if ((v.preparedness||0)>=50) insights.push('Better preparedness can reduce potential impact by enabling earlier action.');
+          if ((v.waterManagement||0)>=50) insights.push('Stronger water management supports flood buffering and drought resilience.');
+          if ((v.infrastructure||0)>=50) insights.push('Resilient infrastructure can reduce cascading service disruptions during hazards.');
+          if ((v.awareness||0)>=50) insights.push('Community awareness improves response speed and reduces preventable exposure.');
+          if (!insights.length) insights.push('Increase intervention levels to explore illustrative long-term risk reduction pathways.');
+          return { currentRisk:currentScore, afterIntervention:after, potentialReduction:potentialReduction, insights:insights };
+        }
+        function tokenize(text) { return String(text||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean); }
+        function retrieveKnowledge(query, limit) {
+          limit = limit || 3;
+          var tokens = tokenize(query); if (!tokens.length) return [];
+          return knowledgeBase.map(function (entry) {
+            var haystack = (entry.title+' '+entry.content+' '+(entry.topics||[]).join(' ')).toLowerCase();
+            var score = 0;
+            tokens.forEach(function (token) {
+              if (token.length<3) return;
+              if (haystack.indexOf(token)>=0) score += 2;
+              if ((entry.topics||[]).some(function (t) { return t.indexOf(token)>=0 || token.indexOf(t)>=0; })) score += 3;
+            });
+            (entry.topics||[]).forEach(function (topic) { if (String(query).toLowerCase().indexOf(topic)>=0) score += 5; });
+            return { entry:entry, score:score };
+          }).filter(function (i) { return i.score>0; }).sort(function (a,b) { return b.score-a.score; }).slice(0,limit).map(function (i) { return i.entry; });
+        }
+        function askAssistant(message) {
+          var q = String(message||'').trim();
+          if (!q) return { text:'Please enter a question about the current simulation, preparedness, or prevention.', retrieved:[] };
+          if (/\b(real emergency|right now|currently flooding|am i in danger|call (the )?police|sos|help me now)\b/i.test(q)) {
+            return { text:'If this is a real emergency, follow authorized local emergency authorities and official alert systems immediately. DisasterGuard AI is a demonstration prototype and is not an official emergency warning service.', retrieved:retrieveKnowledge('official emergency authorities'), source:'safety' };
+          }
+          var retrieved = retrieveKnowledge(q);
+          var result = state.result, factors = state.factors, hazard = (result && result.hazard) || state.hazard || 'Flood';
+          var score = result && result.score, level = result && result.level, text = '';
+          function fmt() { return result.topFactors.slice(0,4).map(function (f) { return f.label+' ('+f.signedContribution+')'; }).join(', '); }
+          if (/why.*risk|factors|contribut|why is.*(high|critical)|score/i.test(q)) {
+            text = result ? ('In this prototype simulation, '+hazard+' risk is '+score+'/100 ('+level+'). Top contributing factors: '+fmt()+'. This is an illustrative weighted scoring model for education — not a guaranteed prediction.') : 'No risk analysis is loaded yet. Run AI Risk Analysis or start the demo, then ask again so I can explain the simulated contributing factors.';
+          } else if (/what should|do now|prepared|action|people do/i.test(q)) {
+            text = result ? ('For the current simulated '+hazard+' scenario ('+level+'): '+result.actions.slice(0,4).join(' ')+' Always prioritize official guidance in real emergencies.') : 'Run an analysis first. Generally: monitor official alerts, keep devices charged, and follow authorized emergency instructions during real events.';
+          } else if (/deforestation|vegetation|forest/i.test(q)) {
+            text = 'Reduced vegetation can weaken water retention and slope stability, which may increase flood and landslide vulnerability in the prototype model. Increasing reforestation in the Prevention Simulator illustrates potential long-term risk reduction.';
+          } else if (/authorit|government|official|reduce future|prevention|interven/i.test(q)) {
+            text = 'Authorities can combine early-warning monitoring with long-term measures such as drainage improvement, vegetation recovery, water management, resilient infrastructure and community awareness. Use the Prevention Simulator to explore illustrative what-if reductions.';
+          } else if (/rainfall increases|if rainfall|what happens if/i.test(q)) {
+            text = 'Current simulated rainfall input is '+(factors.rainfall)+'/100. In flood/storm/landslide modes, higher rainfall generally increases the prototype risk score because precipitation carries strong model weight. Adjust the rainfall slider and re-run analysis to observe the change.';
+          } else if (/sdg|sustainable|climate action/i.test(q)) {
+            text = 'DisasterGuard AI aligns with SDG 13 (Climate Action) and SDG 11 (Sustainable Cities and Communities) by demonstrating climate intelligence, preparedness and resilience planning — for educational purposes.';
+          } else if (retrieved.length) {
+            text = retrieved[0].content + (result ? (' Current simulation: '+hazard+' risk '+score+'/100 ('+level+').') : ' Run risk analysis to contextualize answers with live simulation state.');
+          } else {
+            text = result ? ('I can explain the current '+hazard+' simulation ('+score+'/100, '+level+'), contributing factors, preparedness actions, or prevention strategies. Try asking “Why is the risk high?”') : 'Ask about flood, landslide, heatwave, drought, wildfire, early warning, preparedness, prevention, SDG 11/13 — or run an analysis so I can use the current simulation state.';
+          }
+          if (retrieved.length) text += '\n\n(RAG-style prototype • Knowledge Base Retrieved: '+retrieved.map(function (r) { return r.title; }).join(', ')+')';
+          text += '\n\nPrototype note: responses are generated locally from a knowledge base and simulation state. Not an official forecast or emergency alert.';
+          return { text:text, retrieved:retrieved, source:'local-rag' };
+        }
+
+        var state = {
+          location:'Prayagraj', customLocation:'', hazard:'Flood', factors:Object.assign({}, DEFAULT_FACTORS),
+          result:null, selectedPreset:null, interventions:Object.assign({}, DEFAULT_INTERVENTIONS), analyzing:false
+        };
+
+        window.scrollToId = scrollToId;
+        window.openChat = function () { document.getElementById('chatPanel').classList.add('open'); document.getElementById('chatInput').focus(); };
+        window.closeChat = function () { document.getElementById('chatPanel').classList.remove('open'); };
+        window.sendChat = function (e) {
+          e.preventDefault();
+          var input = document.getElementById('chatInput');
+          var msg = input.value.trim();
+          if (!msg) { addChat('bot', 'Please type a question before sending.'); return; }
+          addChat('user', msg); input.value = '';
+          var ans = askAssistant(msg);
+          addChat('bot', ans.text);
+        };
+        function addChat(role, text) {
+          var log = document.getElementById('chatLog');
+          var d = document.createElement('div');
+          d.className = 'bubble '+role;
+          d.textContent = text;
+          log.appendChild(d);
+          log.scrollTop = log.scrollHeight;
+        }
+
+        function displayLocation() { return state.location==='Custom' ? (state.customLocation || 'Custom Region') : state.location; }
+
+        function renderChips() {
+          document.getElementById('locChips').innerHTML = LOCATIONS.map(function (l) {
+            return '<button type="button" class="chip'+(state.location===l?' active':'')+'" onclick="setLocation(\''+l+'\')">'+l+'</button>';
+          }).join('');
+          document.getElementById('customLocWrap').classList.toggle('hidden', state.location!=='Custom');
+          document.getElementById('hazChips').innerHTML = HAZARDS.map(function (h) {
+            return '<button type="button" class="chip'+(state.hazard===h?' active':'')+'" onclick="setHazard(\''+h+'\')">'+h+'</button>';
+          }).join('');
+        }
+        window.setLocation = function (l) { state.location = l; state.selectedPreset = null; renderChips(); };
+        window.setHazard = function (h) { state.hazard = h; state.selectedPreset = null; renderChips(); };
+        document.getElementById('customLoc').addEventListener('input', function (e) { state.customLocation = e.target.value; });
+
+        function renderPresets() {
+          document.getElementById('presets').innerHTML = scenarios.map(function (s) {
+            return '<button type="button" class="glass preset'+(state.selectedPreset===s.id?' active':'')+'" onclick="applyPreset(\''+s.id+'\')"><h3>'+escapeHtml(s.name)+'</h3><p class="muted">'+escapeHtml(s.description)+'</p></button>';
+          }).join('');
+        }
+        window.applyPreset = function (id) {
+          var p = scenarios.filter(function (s) { return s.id===id; })[0]; if (!p) return;
+          state.selectedPreset = p.id; state.location = p.location; state.customLocation = p.customLocation || '';
+          state.hazard = p.hazard; state.factors = Object.assign({}, p.environmentalFactors); state.result = null;
+          document.getElementById('customLoc').value = state.customLocation;
+          renderChips(); renderPresets(); renderSliders(); renderCommand(); renderResult(); renderPrevention();
+        };
+
+        function renderSliders() {
+          document.getElementById('sliders').innerHTML = Object.keys(FACTOR_META).map(function (k) {
+            var m = FACTOR_META[k], v = state.factors[k];
+            return '<div><div class="slider-row"><label for="f-'+k+'"><strong>'+m.label+'</strong><div class="muted" style="font-size:.75rem">'+m.description+'</div></label><span class="val" id="v-'+k+'">'+v+'</span></div><input class="slider-accent" id="f-'+k+'" type="range" min="0" max="100" value="'+v+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+v+'" aria-label="'+m.label+'" oninput="updateFactor(\''+k+'\', this.value)"></div>';
+          }).join('');
+        }
+        window.updateFactor = function (k, v) { state.factors[k] = Number(v); document.getElementById('v-'+k).textContent = v; document.getElementById('f-'+k).setAttribute('aria-valuenow', v); };
+
+        function renderCommand() {
+          var r = state.result;
+          var items = [
+            { label:'Current Risk', value: r ? r.score+'/100' : 'Awaiting Analysis', sub: r ? r.level : 'Run analysis to populate', await:!r },
+            { label:'Active Hazard', value: r ? r.activeHazard : 'Awaiting Analysis', sub: r ? r.location : 'No hazard selected result', await:!r },
+            { label:'Risk Window', value: r ? r.riskWindow : 'Awaiting Analysis', sub:'Simulated timing band', await:!r },
+            { label:'AI Confidence', value: r ? r.confidence+'%' : 'Awaiting Analysis', sub:'Prototype confidence index', await:!r },
+            { label:'Environmental Stress', value: r ? r.environmentalStress+'/100' : 'Awaiting Analysis', sub:'Composite stress signal', await:!r },
+            { label:'Preparedness', value: r ? r.preparedness+'/100' : 'Awaiting Analysis', sub:'Inverse of vulnerability mix', await:!r }
+          ];
+          document.getElementById('commandCards').innerHTML = items.map(function (i) {
+            return '<article class="glass stat"><div class="label">'+i.label+'</div><div class="value'+(i.await?' awaiting':'')+'">'+escapeHtml(String(i.value))+'</div><div class="sub">'+escapeHtml(i.sub)+'</div></article>';
+          }).join('');
+        }
+
+        function spark(trend) {
+          var w=520,h=140, pad=18;
+          var xs = trend.map(function (_,i) { return pad + i*((w-pad*2)/(trend.length-1)); });
+          var ys = trend.map(function (p) { return h-pad - (p.risk/100)*(h-pad*2); });
+          var d = xs.map(function (x,i) { return (i?'L':'M')+x+','+ys[i]; }).join(' ');
+          var labels = trend.map(function (p,i) { return '<text x="'+xs[i]+'" y="'+(h-2)+'" fill="#94a3b8" font-size="11" text-anchor="middle">'+p.time+'</text>'; }).join('');
+          return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="150" role="img" aria-label="Simulated risk trend"><path d="'+d+'" fill="none" stroke="#22d3ee" stroke-width="2.5"/><path d="'+d+' L'+(w-pad)+','+(h-pad)+' L'+pad+','+(h-pad)+' Z" fill="rgba(34,211,238,.12)"/>'+labels+'</svg>';
+        }
+
+        function renderResult() {
+          var box = document.getElementById('risk-result');
+          var r = state.result;
+          if (!r) { box.innerHTML = ''; return; }
+          var c = 2*Math.PI*88;
+          var offset = c - (r.score/100)*c;
+          var maxC = r.breakdown[0] ? r.breakdown[0].contribution : 1;
+          var factors = r.topFactors.map(function (f) {
+            return '<div class="factor"><div class="slider-row"><strong>'+escapeHtml(f.label)+'</strong><span style="color:'+r.color+'">'+f.signedContribution+'</span></div><div class="bar-bg"><div class="bar" style="width:'+Math.max(8,(f.contribution/maxC)*100)+'%"></div></div><p class="muted" style="font-size:.78rem;margin:.3rem 0 0">'+escapeHtml(f.explanation)+'</p></div>';
+          }).join('');
+          var rows = r.breakdown.map(function (b) {
+            return '<tr><td>'+escapeHtml(b.label)+'</td><td>'+b.inputValue+'</td><td>'+b.weightPercent+'%</td><td>'+b.contribution+'</td></tr>';
+          }).join('');
+          var actions = r.actions.map(function (a) { return '<li>'+escapeHtml(a)+'</li>'; }).join('');
+          box.innerHTML = '<div class="glass rise" style="padding:1.3rem;margin-top:1.3rem">'+
+            '<p class="badge">'+escapeHtml(r.prototypeLabel)+'</p>'+
+            '<div class="result-grid" style="margin-top:1rem">'+
+            '<div class="gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(148,163,184,.15)" stroke-width="14"/><circle cx="100" cy="100" r="88" fill="none" stroke="'+r.color+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+offset+'"/></svg>'+
+            '<div class="gauge-label"><span class="muted" style="font-size:.75rem">'+escapeHtml(r.hazard.toUpperCase())+' RISK</span><strong style="font-size:2rem;color:'+r.color+'">'+r.score+'<span style="font-size:1rem;color:#94a3b8"> / 100</span></strong><span>'+r.level+'</span></div></div>'+
+            '<div><p><strong>Risk Window:</strong> '+escapeHtml(r.riskWindow)+'</p><p><strong>Confidence:</strong> '+r.confidence+'%</p><p><strong>Location:</strong> '+escapeHtml(r.location)+'</p>'+
+            '<p class="disclaimer">'+escapeHtml(r.disclaimer)+'</p></div></div></div>'+
+            '<div class="glass" id="why-risk" style="padding:1.2rem;margin-top:1rem"><h3>Why is this risk '+r.level.toLowerCase()+'?</h3><p class="muted">Top contributing factors from the current inputs.</p>'+factors+'</div>'+
+            '<details class="glass" style="padding:1.2rem;margin-top:1rem"><summary>How did AI arrive at this result?</summary><p class="muted">Input → Weight → Contribution → Final score. '+escapeHtml(r.modelLabel)+'</p>'+
+            '<table><thead><tr><th>Input</th><th>Value</th><th>Weight</th><th>Contribution</th></tr></thead><tbody>'+rows+'</tbody></table><p><strong>Final score: '+r.score+'</strong></p></details>'+
+            '<div class="glass" style="padding:1.2rem;margin-top:1rem"><h3>Simulated Risk Trend</h3><p class="muted">6h · 12h · 24h · 48h — Simulated projection — not a real forecast.</p>'+spark(r.trend)+'</div>'+
+            '<div class="glass warning '+r.level+'" id="warning-panel" style="margin-top:1rem"><h3>'+(r.level==='LOW'?'🟢':r.level==='MODERATE'?'🟡':r.level==='HIGH'?'🟠':'🔴')+' '+r.warning.title+'</h3><p>'+escapeHtml(r.warning.message)+'</p><p class="muted">'+escapeHtml(r.warning.disclaimer)+'</p></div>'+
+            '<div class="glass" id="action-panel" style="padding:1.2rem;margin-top:1rem"><h3>What should you do now?</h3><p class="muted">Guidance depends on hazard + risk level. Follow official instructions in real emergencies.</p><ul>'+actions+'</ul></div>';
+        }
+
+        function renderPrevention() {
+          var el = document.getElementById('preventionBody');
+          var keys = [
+            {k:'vegetation', l:'Vegetation / Reforestation'}, {k:'drainage', l:'Drainage Improvement'},
+            {k:'preparedness', l:'Preparedness'}, {k:'waterManagement', l:'Water Management'},
+            {k:'infrastructure', l:'Infrastructure Resilience'}, {k:'awareness', l:'Community Awareness'}
+          ];
+          var sliders = keys.map(function (x) {
+            return '<div style="margin:.7rem 0"><div class="slider-row"><label for="i-'+x.k+'">'+x.l+'</label><span class="val" id="iv-'+x.k+'">'+state.interventions[x.k]+'</span></div><input id="i-'+x.k+'" type="range" min="0" max="100" value="'+state.interventions[x.k]+'" aria-label="'+x.l+'" oninput="updateIntervention(\''+x.k+'\', this.value)"></div>';
+          }).join('');
+          var prev = state.result ? simulatePrevention(state.result.score, state.interventions) : null;
+          var cmp = prev ? ('<div class="cards" style="margin-top:1rem"><article class="glass stat"><div class="label">Current Risk</div><div class="value">'+prev.currentRisk+'</div></article><article class="glass stat"><div class="label">After Intervention</div><div class="value" style="color:#34d399">'+prev.afterIntervention+'</div></article><article class="glass stat"><div class="label">Potential Reduction</div><div class="value">'+prev.potentialReduction+'%</div></article></div>'+
+            '<div class="glass" style="padding:1rem;margin-top:1rem"><div class="muted">Current</div><div class="bar-bg"><div class="bar" style="width:'+prev.currentRisk+'%;background:#f97316"></div></div><div class="muted" style="margin-top:.6rem">After intervention</div><div class="bar-bg"><div class="bar" style="width:'+prev.afterIntervention+'%;background:#34d399"></div></div></div>'+
+            '<div class="glass" style="padding:1rem;margin-top:1rem"><h3>Prevention Insights</h3>'+prev.insights.map(function (i) { return '<p class="muted">'+escapeHtml(i)+'</p>'; }).join('')+'</div>') : '<p class="muted">Run a risk analysis first to compare current vs after-intervention scores.</p>';
+          el.innerHTML = '<div class="glass" style="padding:1.1rem">'+sliders+'</div>'+cmp;
+        }
+        window.updateIntervention = function (k, v) { state.interventions[k] = Number(v); renderPrevention(); };
+
+        function renderMap() {
+          document.getElementById('markers').innerHTML = mapRegions.map(function (m) {
+            var preset = scenarios.filter(function (s) { return s.id===m.presetId; })[0];
+            var score = m.scoreOverride;
+            if (score == null && preset) score = analyzeRisk({ hazard:preset.hazard, location:preset.customLocation||preset.location, factors:preset.environmentalFactors }).score;
+            if (score == null) score = 58;
+            var level = classifyRisk(score).label;
+            var color = riskColor(level);
+            return '<button class="marker" style="left:'+m.x+'%;top:'+m.y+'%;color:'+color+'" onclick="openRegion(\''+m.id+'\')" aria-label="'+m.name+' '+m.hazard+' risk '+score+' blinking"><span class="pulse-wrap"><span class="ring"></span><span class="ring2"></span><span class="dot" style="background:'+color+'"></span></span><div class="name">'+m.name+' · '+score+'</div></button>';
+          }).join('');
+        }
+        window.openRegion = function (id) {
+          var m = mapRegions.filter(function (r) { return r.id===id; })[0]; if (!m) return;
+          var preset = scenarios.filter(function (s) { return s.id===m.presetId; })[0];
+          var analysis = preset ? analyzeRisk({ hazard:preset.hazard, location:preset.customLocation||preset.location, factors:preset.environmentalFactors }) : null;
+          var score = m.scoreOverride != null ? m.scoreOverride : (analysis ? analysis.score : 58);
+          var level = classifyRisk(score).label;
+          document.getElementById('mapDetail').classList.remove('hidden');
+          document.getElementById('mapDetail').innerHTML = '<h3>'+escapeHtml(m.name.toUpperCase())+'</h3><p>'+escapeHtml(m.hazard)+' Risk · <strong>'+score+'/100 · '+level+'</strong></p><p><strong>Main factors:</strong> '+escapeHtml(m.factors.join(', '))+'</p><p><strong>Recommended action:</strong> Prepare and monitor official warnings.</p><p class="muted">Prototype / Simulated Risk Analysis</p>'+(preset?'<button class="btn btn-primary" style="margin-top:.6rem" onclick="applyPreset(\''+preset.id+'\');scrollToId(\'risk-analysis\')">Load this scenario</button>':'');
+        };
+
+        function renderPipeline() {
+          document.getElementById('pipelineSteps').innerHTML = PIPE.map(function (s, i) {
+            return '<div class="glass pipe-step" data-i="'+i+'"><span class="n">'+(i+1)+'</span><strong>'+s+'</strong></div>';
+          }).join('');
+          var i = 0;
+          setInterval(function () {
+            var nodes = document.querySelectorAll('#pipelineSteps .pipe-step');
+            nodes.forEach(function (n) { n.classList.remove('active'); });
+            if (nodes[i]) nodes[i].classList.add('active');
+            i = (i+1) % PIPE.length;
+          }, 900);
+        }
+
+        function renderSuggest() {
+          var qs = ['Why is the risk high?','What factors are increasing the risk?','What should people do now?','How can deforestation increase flood risk?','What can authorities do?','How can we reduce future risk?','What happens if rainfall increases?','Why is my risk score 78?'];
+          document.getElementById('suggestQs').innerHTML = qs.map(function (q) {
+            return '<button type="button" class="chip" onclick="askSuggested(\''+q.replace(/'/g,'\\\'')+'\')">'+q+'</button>';
+          }).join('');
+        }
+        window.askSuggested = function (q) { openChat(); addChat('user', q); addChat('bot', askAssistant(q).text); };
+
+        async function runWithSteps(steps, delay, override) {
+          if (state.analyzing) return null;
+          state.analyzing = true;
+          document.getElementById('runBtn').disabled = true;
+          var ov = document.getElementById('overlay');
+          ov.classList.add('show');
+          var prog = document.getElementById('analysisProgress');
+          prog.classList.remove('hidden');
+          for (var i=0; i<steps.length; i++) {
+            document.getElementById('ovStep').textContent = (i+1<10?'0':'')+(i+1)+' — '+steps[i];
+            document.getElementById('ovBar').style.width = (((i+1)/steps.length)*100)+'%';
+            prog.innerHTML = '<strong>Analyzing…</strong><p class="muted">'+escapeHtml(steps[i])+'</p><div class="bar-bg"><div class="bar" style="width:'+(((i+1)/steps.length)*100)+'%"></div></div>';
+            await sleep(delay);
+          }
+          var analysis = analyzeRisk({
+            hazard: (override && override.hazard) || state.hazard,
+            location: (override && override.location) || displayLocation(),
+            factors: (override && override.factors) || state.factors
+          });
+          state.result = analysis;
+          state.analyzing = false;
+          document.getElementById('runBtn').disabled = false;
+          ov.classList.remove('show');
+          prog.classList.add('hidden');
+          renderCommand(); renderResult(); renderPrevention();
+          return analysis;
+        }
+
+        window.runAnalysis = async function () {
+          await runWithSteps(ANALYSIS_STEPS, 380);
+          scrollToId('risk-result');
+        };
+
+        window.resetAnalysis = function () {
+          state.location='Prayagraj'; state.customLocation=''; state.hazard='Flood';
+          state.factors=Object.assign({}, DEFAULT_FACTORS); state.result=null; state.selectedPreset=null;
+          state.interventions=Object.assign({}, DEFAULT_INTERVENTIONS); state.analyzing=false;
+          document.getElementById('customLoc').value='';
+          document.getElementById('chatLog').innerHTML='';
+          document.getElementById('mapDetail').classList.add('hidden');
+          renderChips(); renderPresets(); renderSliders(); renderCommand(); renderResult(); renderPrevention();
+          scrollToId('command');
+        };
+
+        window.startDemo = async function () {
+          if (state.analyzing) return;
+          applyPreset('prayagraj-flood');
+          scrollToId('risk-analysis');
+          await sleep(500);
+          var preset = scenarios[0];
+          var analysis = await runWithSteps(DEMO_STEPS, 360, { hazard:preset.hazard, location:preset.location, factors:preset.environmentalFactors });
+          if (!analysis) return;
+          scrollToId('risk-result'); await sleep(700);
+          var why = document.getElementById('why-risk'); if (why) why.classList.add('hl');
+          scrollToId('why-risk'); await sleep(1200); if (why) why.classList.remove('hl');
+          var w = document.getElementById('warning-panel'); if (w) w.classList.add('hl');
+          scrollToId('warning-panel'); await sleep(1200); if (w) w.classList.remove('hl');
+          var a = document.getElementById('action-panel'); if (a) a.classList.add('hl');
+          scrollToId('action-panel'); await sleep(1200); if (a) a.classList.remove('hl');
+          openChat(); addChat('user','Why is the risk high?'); addChat('bot', askAssistant('Why is the risk high?').text);
+          scrollToId('ai-assistant'); await sleep(900);
+          state.interventions = { vegetation:78, drainage:72, preparedness:80, waterManagement:65, infrastructure:60, awareness:70 };
+          renderPrevention();
+          document.getElementById('prevention').classList.add('hl');
+          scrollToId('prevention'); await sleep(1800);
+          document.getElementById('prevention').classList.remove('hl');
+        };
+
+        document.getElementById('menuBtn').addEventListener('click', function () {
+          var n = document.getElementById('navLinks');
+          var open = n.classList.toggle('open');
+          this.setAttribute('aria-expanded', String(open));
+        });
+        document.getElementById('navLinks').addEventListener('click', function () { this.classList.remove('open'); });
+
+        addChat('bot', 'Hello. I am AURA, the DisasterGuard AI assistant (RAG-style prototype). Run an analysis, then ask why risk is high, what to do now, or how to reduce future vulnerability. For real emergencies, follow authorized local authorities.');
+        renderChips(); renderPresets(); renderSliders(); renderCommand(); renderMap(); renderPipeline(); renderSuggest(); renderPrevention();
+
+        function fmtTime(ms) {
+          var s = Math.max(0, Math.floor(ms/1000));
+          return Math.floor(s/60)+':' + String(s%60).padStart(2,'0');
+        }
+
+        var introRaf = 0, introStart = 0, introActive = false;
+        var CINE_MS = 120000;
+        var CINE_SCENES = [
+          { t:0, d:10000, ch:'01', title:'A fragile blue world', line:'Every community lives on a planet of shifting climate and weather. Illustrated storyboard — not real emergency footage.' },
+          { t:10000, d:14000, ch:'02', title:'When storms gather', line:'Clouds thicken. Rain intensifies. Rivers swell. Early signals are already in the atmosphere.' },
+          { t:24000, d:16000, ch:'03', title:'Floods swallow streets', line:'Water rises through homes. Families lose shelter. Roads vanish under muddy floods.' },
+          { t:40000, d:14000, ch:'04', title:'Ground that will not hold', line:'Landslides and shaking crack highways, snap bridges, and collapse structures.' },
+          { t:54000, d:14000, ch:'05', title:'Heat, drought, and fire', line:'Extreme heat and wildfire destroy livelihoods, forests, and critical infrastructure.' },
+          { t:68000, d:8000, ch:'06', title:'The cost of arriving too late', line:'Without warning, communities are forced to react after harm is already done.' },
+          { t:76000, d:12000, ch:'07', title:'Meet AURA, your AI guide', line:'I am AURA. DisasterGuard AI is a prototype that shows how intelligence can arrive before a crisis escalates.' },
+          { t:88000, d:12000, ch:'08', title:'How this model works', line:'Environmental data in. Weighted analysis. Risk score. Explanation. Early warning. Then action — always with human oversight.' },
+          { t:100000, d:10000, ch:'09', title:'How you will use it', line:'Choose a city and hazard. Adjust sliders or pick a preset. Run AI Risk Analysis. Read why. Ask me questions. Try prevention what-ifs.' },
+          { t:110000, d:10000, ch:'10', title:'Spread public awareness', line:'Share the story: Predict Early. Warn Early. Act Early. Save Lives. In real emergencies, follow authorized local authorities.' }
+        ];
+
+        var rain = [], embers = [], stars = [];
+        for (var si=0; si<90; si++) stars.push({ x:Math.random(), y:Math.random()*0.72, s:Math.random()*1.8+0.3 });
+        for (var ri=0; ri<140; ri++) rain.push({ x:Math.random(), y:Math.random(), z:Math.random()*0.8+0.4 });
+        for (var ei=0; ei<70; ei++) embers.push({ x:Math.random(), y:Math.random(), v:Math.random() });
+
+        function sceneAt(ms) {
+          var i, s = CINE_SCENES[0];
+          for (i=0;i<CINE_SCENES.length;i++) if (ms >= CINE_SCENES[i].t) s = CINE_SCENES[i];
+          return s;
+        }
+
+        function drawCinema(ctx, w, h, ms) {
+          var t = ms / CINE_MS;
+          ctx.fillStyle = '#02040a';
+          ctx.fillRect(0,0,w,h);
+          var i;
+          for (i=0;i<stars.length;i++) {
+            var st = stars[i];
+            ctx.fillStyle = 'rgba(226,232,240,'+(0.35+st.s/4)+')';
+            ctx.fillRect(st.x*w, st.y*h, st.s, st.s);
+          }
+          // Earth disk
+          var er = Math.min(w,h)*0.22;
+          var ex = w*0.72, ey = h*0.32;
+          if (ms < 24000) {
+            var g = ctx.createRadialGradient(ex-er*0.3, ey-er*0.3, er*0.1, ex, ey, er);
+            g.addColorStop(0, '#4fd1c5'); g.addColorStop(.45, '#0e7490'); g.addColorStop(1, '#052e16');
+            ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI*2); ctx.fillStyle = g; ctx.fill();
+            ctx.strokeStyle = 'rgba(34,211,238,.45)'; ctx.lineWidth = 3; ctx.stroke();
+          }
+          // Storm
+          if (ms >= 8000 && ms < 42000) {
+            ctx.fillStyle = 'rgba(15,23,42,'+(ms>10000?0.45:0.2)+')';
+            ctx.fillRect(0,0,w,h*0.45);
+            var flash = Math.sin(ms/80) > 0.97;
+            if (flash) { ctx.fillStyle = 'rgba(186,230,253,.18)'; ctx.fillRect(0,0,w,h); }
+            ctx.strokeStyle = 'rgba(125,211,252,.55)'; ctx.lineWidth = 1;
+            for (i=0;i<rain.length;i++) {
+              var r = rain[i];
+              var rx = ((r.x + ms/4000 * r.z)%1)*w;
+              var ry = ((r.y + ms/700 * r.z)%1)*h;
+              ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx-4, ry+18*r.z); ctx.stroke();
+            }
+          }
+          // Village / homes
+          function house(x, y, scale, flooded, cracked, fire) {
+            ctx.save(); ctx.translate(x,y); ctx.scale(scale, scale);
+            ctx.fillStyle = cracked ? '#3f3f46' : '#cbd5e1';
+            ctx.fillRect(-28, -40, 56, 40);
+            ctx.fillStyle = fire ? '#7f1d1d' : '#0f172a';
+            ctx.beginPath(); ctx.moveTo(-34,-40); ctx.lineTo(0,-68); ctx.lineTo(34,-40); ctx.fill();
+            ctx.fillStyle = '#7dd3fc'; ctx.fillRect(-16,-28,12,12); ctx.fillRect(6,-28,12,12);
+            if (cracked) { ctx.strokeStyle='#f97316'; ctx.beginPath(); ctx.moveTo(-8,-10); ctx.lineTo(4,8); ctx.lineTo(-2,20); ctx.stroke(); }
+            if (fire) { ctx.fillStyle='#f97316'; ctx.beginPath(); ctx.arc(0,-78,10,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(0,-86,6,0,Math.PI*2); ctx.fill(); }
+            ctx.restore();
+          }
+          if (ms >= 20000) {
+            house(w*0.22, h*0.62, 1.1, ms>28000, ms>42000 && ms<68000, ms>=54000 && ms<76000);
+            house(w*0.38, h*0.66, 0.85, ms>30000, ms>44000, ms>=56000 && ms<76000);
+            house(w*0.55, h*0.60, 1, ms>32000, ms>46000, ms>=58000 && ms<76000);
+          }
+          // Road
+          if (ms >= 24000) {
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath(); ctx.moveTo(0, h*0.78); ctx.lineTo(w, h*0.70); ctx.lineTo(w, h*0.82); ctx.lineTo(0, h*0.92); ctx.fill();
+            ctx.strokeStyle = '#f8fafc'; ctx.setLineDash([18,16]); ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(0, h*0.85); ctx.lineTo(w, h*0.76); ctx.stroke(); ctx.setLineDash([]);
+            if (ms >= 40000 && ms < 70000) {
+              ctx.strokeStyle = '#f97316'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.moveTo(w*0.3, h*0.80); ctx.lineTo(w*0.42, h*0.74); ctx.lineTo(w*0.5, h*0.84); ctx.stroke();
+            }
+          }
+          // Flood water
+          if (ms >= 24000 && ms < 54000) {
+            var rise = Math.min(1, (ms-24000)/14000);
+            var wy = h*(0.92 - rise*0.22);
+            var wg = ctx.createLinearGradient(0, wy, 0, h);
+            wg.addColorStop(0, 'rgba(14,116,144,.55)'); wg.addColorStop(1, 'rgba(8,47,73,.85)');
+            ctx.fillStyle = wg;
+            ctx.beginPath();
+            ctx.moveTo(0, wy);
+            for (i=0;i<=12;i++) ctx.lineTo(w*i/12, wy + Math.sin(ms/240 + i)*8);
+            ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.fill();
+          }
+          // Fire embers
+          if (ms >= 54000 && ms < 76000) {
+            ctx.fillStyle = 'rgba(127,29,29,.25)'; ctx.fillRect(0,0,w,h);
+            for (i=0;i<embers.length;i++) {
+              var em = embers[i];
+              var ey2 = h - ((em.y + ms/2000 * em.v)%1)*h*0.6;
+              ctx.fillStyle = i%2? '#f97316' : '#fbbf24';
+              ctx.beginPath(); ctx.arc(em.x*w, ey2, 2+em.v*2, 0, Math.PI*2); ctx.fill();
+            }
+          }
+          // Hope / network after robot
+          if (ms >= 76000) {
+            ctx.strokeStyle = 'rgba(34,211,238,.35)';
+            for (i=0;i<8;i++) {
+              ctx.beginPath();
+              ctx.arc(w*0.5, h*0.38, 40+i*18 + (ms/80)%18, 0, Math.PI*2);
+              ctx.stroke();
+            }
+            ctx.fillStyle = 'rgba(34,211,238,.12)';
+            ctx.fillRect(0,0,w,h);
+          }
+        }
+
+        function introFrame(now) {
+          if (!introActive) return;
+          var canvas = document.getElementById('cineCanvas');
+          var ctx = canvas.getContext('2d');
+          var cssW = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0, 320);
+          var cssH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, 480);
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          var tw = Math.max(320, Math.floor(cssW * dpr));
+          var th = Math.max(480, Math.floor(cssH * dpr));
+          if (canvas.width !== tw || canvas.height !== th) {
+            canvas.width = tw; canvas.height = th;
+          }
+          var ms = Math.min(CINE_MS, now - introStart);
+          drawCinema(ctx, canvas.width, canvas.height, ms);
+          var sc = sceneAt(ms);
+          document.getElementById('cineChapter').textContent = 'Chapter '+sc.ch;
+          document.getElementById('cineTitle').textContent = sc.title;
+          document.getElementById('cineLine').textContent = sc.line;
+          document.getElementById('cineBar').style.width = (ms/CINE_MS*100)+'%';
+          document.getElementById('cineTime').textContent = fmtTime(ms)+' / 2:00';
+          var robot = document.getElementById('cineRobot');
+          if (ms >= 76000) robot.classList.remove('hidden-bot'); else robot.classList.add('hidden-bot');
+          if (ms >= CINE_MS) { endIntro(); return; }
+          introRaf = requestAnimationFrame(introFrame);
+        }
+
+        function startIntro() {
+          introActive = true;
+          introStart = performance.now();
+          document.getElementById('cinema').classList.remove('off');
+          document.body.classList.add('cinema-lock');
+          document.documentElement.classList.add('cinema-lock');
+          document.getElementById('cineRobot').classList.add('hidden-bot');
+          cancelAnimationFrame(introRaf);
+          introRaf = requestAnimationFrame(introFrame);
+        }
+        function endIntro() {
+          introActive = false;
+          cancelAnimationFrame(introRaf);
+          document.getElementById('cinema').classList.add('off');
+          document.body.classList.remove('cinema-lock');
+          document.documentElement.classList.remove('cinema-lock');
+          if (!window.__globeStarted) {
+            window.__globeStarted = true;
+            try { initGlobe(); } catch (e) {}
+          }
+        }
+        window.endIntro = endIntro;
+        window.replayIntro = function () { startIntro(); };
+        document.getElementById('skipIntro').addEventListener('click', endIntro);
+
+        try { startIntro(); } catch (e) { endIntro(); }
+
+        function initGlobe() {
+          var canvas = document.getElementById('globeCanvas');
+          if (!canvas) return;
+          var ctx = canvas.getContext('2d');
+          var rotY = 0.9, rotX = 0.18, dragging = false, lx=0, ly=0, auto=true;
+          var land = [
+            [ -10, 8, 38, 32 ], [ 8, 35, 12, 18 ], [ 70, 8, 55, 28 ], [ 100, 18, 40, 22 ],
+            [ 78, 8, 18, 22 ], [ 120, -20, 40, 28 ], [ -100, 30, 50, 28 ], [ -70, -15, 35, 40 ],
+            [ 135, -25, 18, 14 ], [ -40, 65, 80, 12 ]
+          ];
+          function inLand(lon, lat) {
+            var i;
+            for (i=0;i<land.length;i++) {
+              var b = land[i];
+              var dx = (lon-b[0])/b[2], dy = (lat-b[1])/b[3];
+              if (dx*dx + dy*dy < 1) return true;
+            }
+            if (lon>68 && lon<92 && lat>6 && lat<36) return true;
+            return false;
+          }
+          function render() {
+            var w = canvas.width, h = canvas.height, cx=w/2, cy=h/2, R=w*0.42;
+            ctx.clearRect(0,0,w,h);
+            ctx.fillStyle='#020617'; ctx.beginPath(); ctx.arc(cx,cy,R+18,0,Math.PI*2); ctx.fill();
+            var img = ctx.createImageData(w,h);
+            var data = img.data;
+            var cosx = Math.cos(rotX), sinx = Math.sin(rotX);
+            var y, x;
+            for (y=0;y<h;y++) {
+              for (x=0;x<w;x++) {
+                var nx = (x-cx)/R, ny = (y-cy)/R, rr = nx*nx+ny*ny;
+                var p = (y*w+x)*4;
+                if (rr>1) continue;
+                var nz = Math.sqrt(1-rr);
+                var vy = ny*cosx - nz*sinx;
+                var vz = ny*sinx + nz*cosx;
+                var vx = nx;
+                var lat = Math.asin(Math.max(-1, Math.min(1, vy))) * 180/Math.PI;
+                var lon = (Math.atan2(vx, vz) + rotY) * 180/Math.PI;
+                lon = ((lon+180)%360+360)%360 - 180;
+                var light = Math.max(0.12, vx*0.35 + vy*0.15 + vz*0.85);
+                var ocean = inLand(lon, lat);
+                var r,g,b;
+                if (ocean) { r=18+light*70; g=90+light*90; b=48+light*40; }
+                else { r=8+light*30; g=40+light*70; b=90+light*110; }
+                if (lon>68 && lon<92 && lat>6 && lat<36) { r+=30; g+=20; }
+                var rim = Math.pow(1-nz, 2.2);
+                r += rim*40; g += rim*80; b += rim*90;
+                data[p]=r; data[p+1]=g; data[p+2]=b; data[p+3]=255;
+              }
+            }
+            ctx.putImageData(img,0,0);
+            ctx.strokeStyle='rgba(34,211,238,.35)'; ctx.lineWidth=2;
+            ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.stroke();
+            var nodes = [[78,22],[77,28],[72,19],[73,33],[80,26]];
+            nodes.forEach(function (n, idx) {
+              var lon = n[0]*Math.PI/180 - rotY, lat = n[1]*Math.PI/180;
+              var x3 = Math.cos(lat)*Math.sin(lon);
+              var y3 = Math.sin(lat);
+              var z3 = Math.cos(lat)*Math.cos(lon);
+              var y4 = y3*cosx - z3*sinx;
+              var z4 = y3*sinx + z3*cosx;
+              if (z4>0) {
+                ctx.fillStyle = idx%2? '#f97316' : '#22d3ee';
+                ctx.beginPath(); ctx.arc(cx+x3*R, cy+y4*R, 4, 0, Math.PI*2); ctx.fill();
+              }
+            });
+            if (auto && !dragging) rotY += 0.008;
+            requestAnimationFrame(render);
+          }
+          canvas.addEventListener('pointerdown', function (e) { dragging=true; auto=false; lx=e.clientX; ly=e.clientY; canvas.setPointerCapture(e.pointerId); });
+          canvas.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            rotY += (e.clientX-lx)*0.008; rotX = Math.max(-0.8, Math.min(0.8, rotX+(e.clientY-ly)*0.004));
+            lx=e.clientX; ly=e.clientY;
+          });
+          canvas.addEventListener('pointerup', function () { dragging=false; });
+          render();
+        }
+      })();
+    </script>
   </body>
 </html>
